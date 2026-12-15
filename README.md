@@ -2,7 +2,7 @@
 
 A simple web page that encrypts and decrypts text with three classical ciphers.
 
-**Live site:** https://abuzar-mustansar.github.io/cipher-project/
+**Live site:** https://abusufyanmustansar.github.io/cipher-project/
 
 ## Ciphers
 
