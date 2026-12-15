@@ -1,6 +1,6 @@
-# Classical Ciphers (SE-308 Information Security)
+# Classical Ciphers
 
-SE-308 Information Security project. A simple web page that encrypts and decrypts text with three classical ciphers.
+A simple web page that encrypts and decrypts text with three classical ciphers.
 
 **Live site:** https://abuzar-mustansar.github.io/cipher-project/
 

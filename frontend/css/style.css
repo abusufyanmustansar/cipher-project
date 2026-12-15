@@ -26,16 +26,8 @@ body {
   padding: 22px 0 18px;
 }
 
-.course {
-  margin: 0;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #7a1f2b;
-}
-
 .site-header h1 {
-  margin: 2px 0 0;
+  margin: 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 30px;
   font-weight: normal;
@@ -330,15 +322,6 @@ input:focus {
   margin: 10px 0 0;
   font-size: 13px;
   color: #777;
-}
-
-/* Footer */
-
-.site-footer {
-  padding: 18px 0;
-  font-size: 13px;
-  color: #888;
-  border-top: 1px solid #ddd8cf;
 }
 
 /* Mobile */
