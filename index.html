@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Information Security – Classical Ciphers</title>
+  <link rel="stylesheet" href="frontend/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Information Security – Classical Ciphers</h1>
+      <p class="subtitle">SE-308 Information Security · Lab Project</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="caesar">Reverse Caesar</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="scytale">Scytale</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="xor">XOR (Binary Key)</button>
+    </div>
+
+    <section class="panel active" id="panel-caesar" role="tabpanel">
+      <h2>Reverse Caesar Cipher</h2>
+      <p class="desc">The text is first reversed, then every letter is shifted forward by the key (A–Z and a–z wrap around). Spaces, digits and symbols stay the same.</p>
+
+      <label for="caesar-input">Text</label>
+      <textarea id="caesar-input" rows="4" placeholder="Enter text here"></textarea>
+
+      <label for="caesar-key">Key (1–25)</label>
+      <input type="number" id="caesar-key" min="1" max="25" value="3">
+
+      <div class="buttons">
+        <button class="btn" data-action="encrypt" data-cipher="caesar">Encrypt</button>
+        <button class="btn btn-secondary" data-action="decrypt" data-cipher="caesar">Decrypt</button>
+      </div>
+
+      <p class="error" id="caesar-error" role="alert"></p>
+
+      <label for="caesar-output">Output</label>
+      <textarea id="caesar-output" rows="4" readonly></textarea>
+      <div class="buttons small">
+        <button class="btn btn-light" data-copy="caesar">Copy</button>
+        <button class="btn btn-light" data-swap="caesar">Use output as input</button>
+        <span class="status" id="caesar-status"></span>
+      </div>
+
+      <p class="example"><strong>Example:</strong> HELLO with key 3 gives <code>ROOHK</code></p>
+    </section>
+
+    <section class="panel" id="panel-scytale" role="tabpanel" hidden>
+      <h2>Scytale Cipher</h2>
+      <p class="desc">The text is written in rows of the given number of columns (padded with "_" at the end), then read column by column. Decrypt reverses this and removes the trailing "_".</p>
+
+      <label for="scytale-input">Text</label>
+      <textarea id="scytale-input" rows="4" placeholder="Enter text here"></textarea>
+
+      <label for="scytale-key">Columns (2 or more)</label>
+      <input type="number" id="scytale-key" min="2" value="3">
+
+      <div class="buttons">
+        <button class="btn" data-action="encrypt" data-cipher="scytale">Encrypt</button>
+        <button class="btn btn-secondary" data-action="decrypt" data-cipher="scytale">Decrypt</button>
+      </div>
+
+      <p class="error" id="scytale-error" role="alert"></p>
+
+      <label for="scytale-output">Output</label>
+      <textarea id="scytale-output" rows="4" readonly></textarea>
+      <div class="buttons small">
+        <button class="btn btn-light" data-copy="scytale">Copy</button>
+        <button class="btn btn-light" data-swap="scytale">Use output as input</button>
+        <span class="status" id="scytale-status"></span>
+      </div>
+
+      <p class="example"><strong>Example:</strong> HELLOWORLD with 3 columns gives <code>HLODEOR_LWL_</code></p>
+    </section>
+
+    <section class="panel" id="panel-xor" role="tabpanel" hidden>
+      <h2>XOR with Binary Key</h2>
+      <p class="desc">Each character code is XORed with an 8-bit binary key and shown as 8-bit binary groups. Applying the same key again gives back the original text.</p>
+
+      <label for="xor-input">Text (for decrypt: binary groups separated by spaces)</label>
+      <textarea id="xor-input" rows="4" placeholder="Enter text here"></textarea>
+
+      <label for="xor-key">Key (8 bits, e.g. 10101010)</label>
+      <input type="text" id="xor-key" maxlength="8" value="10101010" inputmode="numeric" autocomplete="off">
+
+      <div class="buttons">
+        <button class="btn" data-action="encrypt" data-cipher="xor">Encrypt</button>
+        <button class="btn btn-secondary" data-action="decrypt" data-cipher="xor">Decrypt</button>
+      </div>
+
+      <p class="error" id="xor-error" role="alert"></p>
+
+      <label for="xor-output">Output</label>
+      <textarea id="xor-output" rows="4" readonly></textarea>
+      <div class="buttons small">
+        <button class="btn btn-light" data-copy="xor">Copy</button>
+        <button class="btn btn-light" data-swap="xor">Use output as input</button>
+        <span class="status" id="xor-status"></span>
+      </div>
+
+      <p class="example"><strong>Example:</strong> Hi! with key 10101010 gives <code>11100010 11000011 10001011</code></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">SE-308 Information Security · Classical Ciphers</div>
+  </footer>
+
+  <script src="backend/reverse-caesar/reverse-caesar.js"></script>
+  <script src="backend/scytale/scytale.js"></script>
+  <script src="backend/xor/xor.js"></script>
+  <script src="frontend/js/app.js"></script>
+</body>
+</html>
