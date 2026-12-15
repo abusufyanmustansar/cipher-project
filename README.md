@@ -1,4 +1,4 @@
-# Information Security – Classical Ciphers
+# Classical Ciphers (SE-308 Information Security)
 
 SE-308 Information Security project. A simple web page that encrypts and decrypts text with three classical ciphers.
 

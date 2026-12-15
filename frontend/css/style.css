@@ -4,78 +4,86 @@
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
-  color: #222;
-  background: #f4f4f4;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #2b2b2b;
+  background: #faf9f6;
 }
 
 .container {
-  max-width: 820px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 20px;
 }
 
+/* Header */
+
 .site-header {
-  background: #2c3e50;
-  color: #fff;
-  padding: 20px 0;
-  border-bottom: 4px solid #1a252f;
+  border-top: 5px solid #7a1f2b;
+  border-bottom: 1px solid #ddd8cf;
+  background: #fff;
+  padding: 22px 0 18px;
+}
+
+.course {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7a1f2b;
 }
 
 .site-header h1 {
-  margin: 0;
-  font-size: 24px;
-  font-weight: bold;
-}
-
-.subtitle {
-  margin: 4px 0 0;
-  font-size: 14px;
-  color: #d0d7de;
+  margin: 2px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: normal;
+  color: #1d1d1d;
 }
 
 main {
-  margin-top: 24px;
-  margin-bottom: 32px;
+  margin-top: 26px;
+  margin-bottom: 40px;
 }
+
+/* Tabs */
 
 .tabs {
   display: flex;
-  border-bottom: 1px solid #bbb;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  border-bottom: 1px solid #ddd8cf;
 }
 
 .tab {
-  flex: 0 0 auto;
-  padding: 10px 18px;
-  margin-right: 4px;
+  padding: 8px 2px 10px;
   margin-bottom: -1px;
-  font-size: 15px;
   font-family: inherit;
-  color: #333;
-  background: #e2e2e2;
-  border: 1px solid #bbb;
-  border-radius: 4px 4px 0 0;
+  font-size: 15px;
+  color: #666;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .tab:hover {
-  background: #d6d6d6;
+  color: #2b2b2b;
 }
 
 .tab.active {
-  background: #fff;
-  border-bottom-color: #fff;
-  font-weight: bold;
+  color: #1d1d1d;
+  font-weight: 600;
+  border-bottom-color: #7a1f2b;
 }
+
+/* Panels */
 
 .panel {
   display: none;
-  background: #fff;
-  border: 1px solid #bbb;
-  border-top: none;
-  padding: 20px;
+  padding-top: 22px;
 }
 
 .panel.active {
@@ -83,37 +91,59 @@ main {
 }
 
 .panel h2 {
-  margin: 0 0 8px;
-  font-size: 20px;
+  margin: 0 0 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: normal;
 }
 
 .desc {
-  margin: 0 0 16px;
-  color: #444;
+  margin: 0 0 6px;
+  color: #4a4a4a;
 }
+
+.example {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: #666;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13.5px;
+  color: #2b2b2b;
+  background: #efece5;
+  padding: 1px 5px;
+  border-radius: 2px;
+  word-break: break-all;
+}
+
+/* Form */
 
 label {
   display: block;
-  margin: 12px 0 4px;
-  font-weight: bold;
-  font-size: 14px;
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+}
+
+.hint {
+  font-weight: normal;
+  color: #888;
 }
 
 textarea,
 input[type="text"],
 input[type="number"] {
   width: 100%;
-  padding: 8px;
+  padding: 8px 10px;
+  font-family: Consolas, "Courier New", monospace;
   font-size: 15px;
-  font-family: "Courier New", Courier, monospace;
-  border: 1px solid #aaa;
-  border-radius: 3px;
+  color: #1d1d1d;
   background: #fff;
-}
-
-input[type="text"],
-input[type="number"] {
-  max-width: 200px;
+  border: 1px solid #c9c4ba;
+  border-radius: 3px;
 }
 
 textarea {
@@ -121,142 +151,231 @@ textarea {
 }
 
 textarea[readonly] {
-  background: #f8f8f8;
+  background: #f3f1ec;
 }
 
 textarea:focus,
 input:focus {
-  outline: 2px solid #2c3e50;
-  outline-offset: 0;
+  outline: none;
+  border-color: #7a1f2b;
+  box-shadow: 0 0 0 1px #7a1f2b;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.field input {
+  width: 150px;
 }
 
 .buttons {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   gap: 8px;
-  margin-top: 16px;
-}
-
-.buttons.small {
-  margin-top: 8px;
 }
 
 .btn {
-  padding: 8px 20px;
-  font-size: 15px;
+  padding: 8px 22px;
   font-family: inherit;
+  font-size: 15px;
   color: #fff;
-  background: #2c3e50;
-  border: 1px solid #2c3e50;
+  background: #7a1f2b;
+  border: 1px solid #7a1f2b;
   border-radius: 3px;
   cursor: pointer;
 }
 
 .btn:hover {
-  background: #1a252f;
+  background: #611823;
 }
 
-.btn-secondary {
-  background: #5a6c7d;
-  border-color: #5a6c7d;
+.btn-outline {
+  color: #7a1f2b;
+  background: #fff;
 }
 
-.btn-secondary:hover {
-  background: #4a5a69;
+.btn-outline:hover {
+  background: #f6eeee;
 }
 
-.btn-light {
-  padding: 5px 12px;
-  font-size: 14px;
-  color: #222;
-  background: #eee;
-  border-color: #aaa;
+/* Output */
+
+.output-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 22px;
 }
 
-.btn-light:hover {
-  background: #ddd;
+.links {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.link-btn {
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  color: #7a1f2b;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: #3d0f15;
 }
 
 .status {
-  font-size: 14px;
-  color: #2e7d32;
+  font-size: 13px;
+  color: #3c763d;
 }
 
 .error {
-  min-height: 0;
-  margin: 12px 0 0;
-  color: #b00020;
+  margin: 14px 0 0;
+  padding: 8px 12px;
   font-size: 14px;
+  color: #8a1c1c;
+  background: #fbeeee;
+  border-left: 3px solid #b33a3a;
 }
 
 .error:empty {
   display: none;
 }
 
-.error:not(:empty) {
-  padding: 8px 10px;
-  background: #fdecea;
-  border: 1px solid #f5c2c0;
+/* Working steps */
+
+.steps {
+  margin-top: 22px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid #ddd8cf;
   border-radius: 3px;
 }
 
-.example {
-  margin: 20px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid #ddd;
-  font-size: 14px;
-  color: #444;
+.steps:empty {
+  display: none;
 }
 
-code {
-  font-family: "Courier New", Courier, monospace;
-  background: #f0f0f0;
-  padding: 1px 4px;
-  word-break: break-all;
+.steps h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #666;
 }
+
+.step-row {
+  display: flex;
+  gap: 12px;
+  margin: 4px 0;
+}
+
+.step-label {
+  flex: 0 0 150px;
+  color: #666;
+  font-size: 14px;
+}
+
+.step-value {
+  font-family: Consolas, "Courier New", monospace;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.steps table {
+  border-collapse: collapse;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+}
+
+.steps th,
+.steps td {
+  padding: 4px 10px;
+  border: 1px solid #e3dfd7;
+  text-align: center;
+}
+
+.steps th {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  background: #f3f1ec;
+}
+
+.grid td {
+  min-width: 30px;
+}
+
+.grid td.pad {
+  color: #aaa;
+}
+
+.note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #777;
+}
+
+/* Footer */
 
 .site-footer {
-  padding: 16px 0;
+  padding: 18px 0;
   font-size: 13px;
-  color: #666;
-  text-align: center;
-  border-top: 1px solid #ddd;
+  color: #888;
+  border-top: 1px solid #ddd8cf;
 }
 
+/* Mobile */
+
 @media (max-width: 600px) {
+  .container {
+    padding: 0 14px;
+  }
+
   .site-header h1 {
-    font-size: 20px;
+    font-size: 24px;
   }
 
   .tabs {
+    gap: 18px;
+  }
+
+  .controls {
     flex-direction: column;
-    border-bottom: none;
+    align-items: stretch;
   }
 
-  .tab {
-    margin: 0 0 4px;
-    border-radius: 3px;
-    text-align: left;
+  .field input {
+    width: 100%;
   }
 
-  .tab.active {
-    border-bottom-color: #bbb;
-    background: #2c3e50;
-    color: #fff;
+  .buttons .btn {
+    flex: 1;
   }
 
-  .panel {
-    border-top: 1px solid #bbb;
-    padding: 16px;
+  .step-row {
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 8px;
   }
 
-  input[type="text"],
-  input[type="number"] {
-    max-width: 100%;
-  }
-
-  .buttons .btn:not(.btn-light) {
-    flex: 1 1 auto;
+  .step-label {
+    flex: none;
   }
 }
